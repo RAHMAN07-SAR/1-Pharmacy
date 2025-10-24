@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research & Innovation | Pharmacy College</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0B5ED7;
+            --accent: #FFC107;
+            --light-bg: #f8f9fa;
+            --dark: #1a1a1a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        }
+        
+        /* Floating Particles Background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            top: 0;
+            left: 0;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        /* Header */
+        .navbar {
+            padding: 20px 0;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .navbar.scrolled {
+            padding: 12px 0;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 32px;
+            background: linear-gradient(45deg, var(--primary), #1e88e5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .navbar-brand::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            bottom: -5px;
+            left: 0;
+            transition: width 0.5s ease;
+        }
+        
+        .navbar-brand:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            color: #333 !important;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        
+        .nav-link:hover::before, .nav-link.active::before {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .research-hero {
+            background: linear-gradient(135deg, rgba(11, 94, 215, 0.85) 0%, rgba(33, 150, 243, 0.8) 100%), url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .research-hero-content {
+            z-index: 2;
+            position: relative;
+        }
+        
+        .research-hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        /* Research Areas Section */
+        .research-areas-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 50px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 60px;
+            font-weight: 700;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            bottom: -15px;
+            left: 0;
+            border-radius: 5px;
+        }
+        
+        .research-card {
+            padding: 40px 30px;
+            border-radius: 15px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .research-card::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(135deg, var(--primary), #1e88e5);
+            bottom: 0;
+            left: 0;
+            transition: all 0.5s ease;
+            z-index: -1;
+            border-radius: 15px;
+        }
+        
+        .research-card:hover::before {
+            height: 100%;
+            top: 0;
+        }
+        
+        .research-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            color: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .research-card:hover .research-icon,
+        .research-card:hover h3 {
+            color: white;
+        }
+        
+        .research-icon {
+            font-size: 50px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            transition: all 0.5s ease;
+        }
+        
+        /* Labs Gallery */
+        .labs-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 50px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .lab-card {
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            background: white;
+            height: 100%;
+        }
+        
+        .lab-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .lab-img {
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .lab-card:hover .lab-img {
+            transform: scale(1.1);
+        }
+        
+        /* Funded Projects */
+        .projects-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 50px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .project-card {
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            height: 100%;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .funding-badge {
+            background: linear-gradient(45deg, var(--accent), #ffcd39);
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        
+        /* Publications & Patents */
+        .publications-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 50px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .pub-item {
+            padding: 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .pub-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .patent-badge {
+            background: var(--primary);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        /* Achievements */
+        .achievements-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 50px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .achievement-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 15px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(135deg, var(--primary), #1e88e5);
+            bottom: 0;
+            left: 0;
+            transition: all 0.5s ease;
+            z-index: -1;
+            border-radius: 15px;
+        }
+        
+        .achievement-card:hover::before {
+            height: 100%;
+            top: 0;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            color: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .achievement-card:hover .achievement-icon,
+        .achievement-card:hover h4 {
+            color: white;
+        }
+        
+        .achievement-icon {
+            font-size: 50px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            transition: all 0.5s ease;
+        }
+        
+        .achievement-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            transition: all 0.5s ease;
+        }
+        
+        .achievement-card:hover .achievement-number {
+            color: white;
+        }
+        
+        /* Join Research CTA */
+        .join-research-section {
+            background: linear-gradient(135deg, rgba(11, 94, 215, 0.9) 0%, rgba(33, 150, 243, 0.8) 100%);
+            color: white;
+            border-radius: 20px;
+            margin: 50px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .join-research-section::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            opacity: 0.1;
+            top: 0;
+            left: 0;
+        }
+        
+        .btn-join {
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-right: 20px;
+            margin-bottom: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(45deg, var(--accent), #ffcd39);
+            border: none;
+            color: #333;
+        }
+        
+        .btn-outline-light-custom {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+        }
+        
+        .btn-outline-light-custom:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            padding: 80px 0 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(11, 94, 215, 0.1) 0%, transparent 70%);
+            top: -50%;
+            left: -50%;
+            animation: pulse 10s infinite linear;
+        }
+        
+        .footer-title {
+            font-size: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            bottom: 0;
+            left: 0;
+            border-radius: 3px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            display: block;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 0;
+        }
+        
+        .footer-links a::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 15px;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover::before {
+            opacity: 1;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-icons a::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            top: 0;
+            left: -100%;
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+        
+        .social-icons a:hover::before {
+            left: 0;
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 25px;
+            margin-top: 60px;
+            text-align: center;
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Particle container */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(11, 94, 215, 0.1);
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .research-hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-padding {
+                padding: 80px 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .research-hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .btn-join {
+                display: block;
+                width: 100%;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles Background -->
+    <div class="particles-container" id="particles-container"></div>
+
+    <!-- Header & Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container max-w-6xl">
+            <a class="navbar-brand" href="#">Pharmacy College</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="courses.html">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="research.html">Research</a></li>
+                    <li class="nav-item"><a class="nav-link" href="admission.html">Admissions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="departments.html">Departments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="faculty.html">Faculty</a></li>
+                    <li class="nav-item"><a class="nav-link" href="infrastructure.html">Infrastructure</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="research-hero">
+        <div class="container max-w-6xl research-hero-content">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1 class="research-hero-title">Advancing Knowledge Through Research</h1>
+                    <p class="hero-subtitle">Pioneering pharmaceutical research and innovation to address global health challenges and improve patient outcomes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Active Research Areas -->
+    <section class="section-padding">
+        <div class="container max-w-6xl">
+            <h2 class="section-title">Active Research Areas</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="research-card fade-in">
+                        <div class="research-icon">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <h3>Drug Discovery & Development</h3>
+                        <p>Designing and developing novel therapeutic agents for various diseases through computational modeling, synthesis, and preclinical evaluation.</p>
+                        <ul>
+                            <li>Computer-aided drug design</li>
+                            <li>Natural product isolation</li>
+                            <li>Structure-activity relationships</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="research-card fade-in">
+                        <div class="research-icon">
+                            <i class="fas fa-tablets"></i>
+                        </div>
+                        <h3>Pharmaceutics & Formulation</h3>
+                        <p>Developing advanced drug delivery systems including nanoparticles, liposomes, and controlled-release formulations for improved therapeutic efficacy.</p>
+                        <ul>
+                            <li>Nanotechnology in drug delivery</li>
+                            <li>Targeted delivery systems</li>
+                            <li>Novel formulation approaches</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="research-card fade-in">
+                        <div class="research-icon">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <h3>Pharmacology & Toxicology</h3>
+                        <p>Investigating drug mechanisms, safety profiles, and therapeutic applications through in vitro and in vivo studies.</p>
+                        <ul>
+                            <li>Mechanism of action studies</li>
+                            <li>Drug safety assessment</li>
+                            <li>Pharmacokinetics & dynamics</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="research-card fade-in">
+                        <div class="research-icon">
+                            <i class="fas fa-capsules"></i>
+                        </div>
+                        <h3>Pharmaceutical Analysis</h3>
+                        <p>Developing and validating analytical methods for drug quantification, impurity profiling, and quality control of pharmaceutical products.</p>
+                        <ul>
+                            <li>Method development & validation</li>
+                            <li>Stability studies</li>
+                            <li>Quality by Design (QbD)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="research-card fade-in">
+                        <div class="research-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3>Clinical Pharmacy & Practice</h3>
+                        <p>Optimizing medication therapy and patient outcomes through clinical research, pharmacoeconomics, and healthcare policy studies.</p>
+                        <ul>
+                            <li>Medication therapy management</li>
+                            <li>Pharmacoeconomic evaluations</li>
+                            <li>Healthcare outcomes research</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="research-card fade-in">
+                        <div class="research-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3>Pharmacognosy & Phytochemistry</h3>
+                        <p>Exploring medicinal plants and natural products for drug discovery, standardization, and development of herbal formulations.</p>
+                        <ul>
+                            <li>Bioactive compound isolation</li>
+                            <li>Standardization of herbal drugs</li>
+                            <li>Ethnopharmacology</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Labs Gallery -->
+    <section class="section-padding">
+        <div class="container max-w-6xl">
+            <h2 class="section-title">Research Labs & Facilities</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="lab-card fade-in">
+                        <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="lab-img w-100" alt="Drug Discovery Lab">
+                        <div class="p-4">
+                            <h5>Center for Drug Discovery</h5>
+                            <p>State-of-the-art facility for computer-aided drug design, molecular modeling, and high-throughput screening.</p>
+                            <span class="badge bg-primary">Molecular Modeling</span>
+                            <span class="badge bg-primary">HTS</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="lab-card fade-in">
+                        <img src="https://images.unsplash.com/photo-1585435557343-3b092031d5ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="lab-img w-100" alt="Formulation Lab">
+                        <div class="p-4">
+                            <h5>Advanced Formulation Laboratory</h5>
+                            <p>Specialized equipment for developing novel drug delivery systems including nanoparticles and liposomes.</p>
+                            <span class="badge bg-primary">Nanotechnology</span>
+                            <span class="badge bg-primary">Formulation</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="lab-card fade-in">
+                        <img src="https://images.unsplash.com/photo-1588072432836-4d6ac489b9a4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="lab-img w-100" alt="Analytical Lab">
+                        <div class="p-4">
+                            <h5>Analytical Research Center</h5>
+                            <p>Equipped with advanced instrumentation including HPLC, GC-MS, and NMR for pharmaceutical analysis.</p>
+                            <span class="badge bg-primary">HPLC</span>
+                            <span class="badge bg-primary">GC-MS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funded Projects -->
+    <section class="section-padding">
+        <div class="container max-w-6xl">
+            <h2 class="section-title">Funded Research Projects</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="project-card fade-in">
+                        <span class="funding-badge">DST - ₹85 Lakhs</span>
+                        <h4 class="mt-3">Development of Targeted Nanocarriers for Cancer Therapy</h4>
+                        <p class="text-muted">Principal Investigator: Dr. A. Sharma | Duration: 2022-2025</p>
+                        <p>This project focuses on developing ligand-targeted nanoparticles for selective delivery of anticancer drugs to tumor tissues, minimizing systemic toxicity.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-light text-dark">Nanotechnology</span>
+                            <span class="badge bg-light text-dark">Cancer Research</span>
+                            <span class="badge bg-light text-dark">Drug Delivery</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="project-card fade-in">
+                        <span class="funding-badge">ICMR - ₹65 Lakhs</span>
+                        <h4 class="mt-3">Exploring Natural Products for Antimicrobial Resistance</h4>
+                        <p class="text-muted">Principal Investigator: Dr. R. Patel | Duration: 2021-2024</p>
+                        <p>Investigating medicinal plants for novel compounds effective against multidrug-resistant bacterial strains and understanding their mechanisms of action.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-light text-dark">Natural Products</span>
+                            <span class="badge bg-light text-dark">Antimicrobial</span>
+                            <span class="badge bg-light text-dark">Medicinal Plants</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="project-card fade-in">
+                        <span class="funding-badge">DBT - ₹1.2 Crores</span>
+                        <h4 class="mt-3">AI-Driven Drug Repurposing for Rare Diseases</h4>
+                        <p class="text-muted">Principal Investigator: Dr. S. Kumar | Duration: 2023-2026</p>
+                        <p>Utilizing artificial intelligence and machine learning approaches to identify existing drugs that could be repurposed for treating rare genetic disorders.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-light text-dark">AI/ML</span>
+                            <span class="badge bg-light text-dark">Drug Repurposing</span>
+                            <span class="badge bg-light text-dark">Rare Diseases</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="project-card fade-in">
+                        <span class="funding-badge">Industry Collaboration - ₹75 Lakhs</span>
+                        <h4 class="mt-3">Development of Sustained Release Ocular Formulations</h4>
+                        <p class="text-muted">Principal Investigator: Dr. M. Gupta | Duration: 2022-2024</p>
+                        <p>Collaborative project with pharmaceutical industry to develop innovative sustained-release formulations for treating chronic eye diseases.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-light text-dark">Formulation</span>
+                            <span class="badge bg-light text-dark">Ophthalmology</span>
+                            <span class="badge bg-light text-dark">Industry Collaboration</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications & Patents -->
+    <section class="section-padding">
+        <div class="container max-w-6xl">
+            <h2 class="section-title">Recent Publications & Patents</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <h4 class="mb-4">Notable Publications</h4>
+                    <div class="pub-item fade-in">
+                        <h5>Novel Curcumin-Loaded Nanoparticles for Enhanced Bioavailability</h5>
+                        <p class="text-muted mb-1">Sharma A, Patel R, Kumar S. <em>International Journal of Pharmaceutics</em>, 2023</p>
+                        <span class="badge bg-success">Q1 Journal</span>
+                        <span class="badge bg-info">Impact Factor: 6.5</span>
+                    </div>
+                    <div class="pub-item fade-in">
+                        <h5>Machine Learning Approaches in Predicting Drug-Drug Interactions</h5>
+                        <p class="text-muted mb-1">Gupta M, Reddy P, Singh K. <em>Journal of Chemical Information and Modeling</em>, 2023</p>
+                        <span class="badge bg-success">Q1 Journal</span>
+                        <span class="badge bg-info">Impact Factor: 5.6</span>
+                    </div>
+                    <div class="pub-item fade-in">
+                        <h5>Antimicrobial Activity of Himalayan Medicinal Plants Against MRSA</h5>
+                        <p class="text-muted mb-1">Joshi S, Mehta N, Das R. <em>Journal of Ethnopharmacology</em>, 2022</p>
+                        <span class="badge bg-success">Q1 Journal</span>
+                        <span class="badge bg-info">Impact Factor: 5.4</span>
+                    </div>
+                    <div class="pub-item fade-in">
+                        <h5>Quality by Design Approach in Development of Transdermal Patches</h5>
+                        <p class="text-muted mb-1">Verma A, Choudhary P, Malhotra S. <em>AAPS PharmSciTech</em>, 2022</p>
+                        <span class="badge bg-warning">Q2 Journal</span>
+                        <span class="badge bg-info">Impact Factor: 3.8</span>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <h4 class="mb-4">Patents Filed</h4>
+                    <div class="pub-item fade-in">
+                        <h5>Patent #IN202321045672: A Novel Herbal Composition for Diabetes Management</h5>
+                        <p class="text-muted mb-1">Inventors: Sharma A, Patel R | Filed: March 2023</p>
+                        <span class="patent-badge">Patent Filed</span>
+                    </div>
+                    <div class="pub-item fade-in">
+                        <h5>Patent #IN202218035491: Sustained Release Nanoparticle Formulation for Ocular Delivery</h5>
+                        <p class="text-muted mb-1">Inventors: Gupta M, Kumar S | Filed: January 2022</p>
+                        <span class="patent-badge">Patent Filed</span>
+                    </div>
+                    <div class="pub-item fade-in">
+                        <h5>Patent #US202315678912: A Process for Enhanced Extraction of Bioactive Compounds</h5>
+                        <p class="text-muted mb-1">Inventors: Joshi S, Mehta N | Filed: November 2022</p>
+                        <span class="patent-badge">International Patent</span>
+                    </div>
+                    <div class="pub-item fade-in">
+                        <h5>Patent #IN202317028563: A Novel Transdermal Delivery System</h5>
+                        <p class="text-muted mb-1">Inventors: Verma A, Choudhary P | Filed: August 2023</p>
+                        <span class="patent-badge">Patent Filed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements & Awards -->
+    <section class="section-padding">
+        <div class="container max-w-6xl">
+            <h2 class="section-title">Research Achievements & Awards</h2>
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="achievement-card fade-in">
+                        <div class="achievement-number">25+</div>
+                        <div class="achievement-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h4>National Awards</h4>
+                        <p>Received by our faculty for outstanding research contributions</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="achievement-card fade-in">
+                        <div class="achievement-number">15</div>
+                        <div class="achievement-icon">
+                            <i class="fas fa-patent"></i>
+                        </div>
+                        <h4>Patents Filed</h4>
+                        <p>Innovations with potential for commercialization</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="achievement-card fade-in">
+                        <div class="achievement-number">200+</div>
+                        <div class="achievement-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h4>Publications</h4>
+                        <p>In reputed national and international journals</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="achievement-card fade-in">
+                        <div class="achievement-number">₹5Cr+</div>
+                        <div class="achievement-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h4>Research Grants</h4>
+                        <p>Secured from various funding agencies</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h4 class="mb-4">Recent Awards & Recognitions</h4>
+                    <div class="pub-item fade-in">
+                        <h5>Best Pharmacy Research Institute Award 2023</h5>
+                        <p class="text-muted mb-1">Awarded by Indian Pharmaceutical Association for excellence in pharmaceutical research and innovation</p>
+                    </div>
+                    <div class="pub-item fade-in">
+                        <h5>Dr. A. Sharma receives "Young Scientist Award"</h5>
+                        <p class="text-muted mb-1">Awarded by Department of Science & Technology for contributions to nanomedicine research</p>
+                    </div>
+                    <div class="pub-item fade-in">
+                        <h5>Best Research Paper Award - AAPS Annual Conference</h5>
+                        <p class="text-muted mb-1">Awarded to Dr. M. Gupta for research on novel drug delivery systems</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Our Research CTA -->
+    <section class="section-padding">
+        <div class="container max-w-6xl">
+            <div class="join-research-section p-5 text-center fade-in">
+                <h2 class="mb-4">Join Our Research Community</h2>
+                <p class="mb-4 lead">Be part of cutting-edge research that addresses real-world healthcare challenges. Explore opportunities for PhD, postdoctoral, and collaborative research.</p>
+                <div class="mt-4">
+                    <a href="#" class="btn btn-join btn-primary-custom">Apply for Research Programs</a>
+                    <a href="#" class="btn btn-join btn-outline-light-custom">Collaborate With Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container max-w-6xl">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="footer-title">Pharmacy College</h5>
+                    <p>Shaping the future of pharmacy education through excellence in teaching, research, and innovation.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About Us</a>
+                        <a href="research.html">Research</a>
+                        <a href="#">Admissions</a>
+                        <a href="#">Contact</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Contact Info</h5>
+                    <div class="footer-links">
+                        <p><i class="fas fa-map-marker-alt me-2"></i> Pharmacy College Road, HYD, Telangana 500001</p>
+                        <p><i class="fas fa-phone me-2"></i> +91 40 1234 5678</p>
+                        <p><i class="fas fa-envelope me-2"></i> info@pharmacycollege.edu</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Research Newsletter</h5>
+                    <p>Subscribe to our research newsletter for the latest updates on publications, projects, and opportunities.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Your Email">
+                        <button class="btn btn-primary" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Pharmacy College. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size between 5px and 15px
+                const size = Math.random() * 10 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random opacity
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                
+                // Random animation duration
+                const duration = Math.random() * 30 + 20;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Random delay
+                const delay = Math.random() * 10;
+                particle.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // Scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = function() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            };
+            
+            // Initial check
+            fadeInOnScroll();
+            
+            // Check on scroll
+            window.addEventListener('scroll', fadeInOnScroll);
+            
+            // Navbar background on scroll
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    document.querySelector('.navbar').classList.add('scrolled');
+                } else {
+                    document.querySelector('.navbar').classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

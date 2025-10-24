@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Events | Pharmacy College</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0B5ED7;
+            --accent: #FFC107;
+            --light-bg: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        /* Header */
+        .navbar {
+            padding: 15px 0;
+            transition: all 0.5s ease;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 0;
+        }
+        
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            background: linear-gradient(45deg, var(--primary), #1e88e5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 8px;
+            color: #333 !important;
+            position: relative;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary) !important;
+        }
+        
+        .nav-link:hover::before, .nav-link.active::before {
+            width: 100%;
+        }
+        
+        /* Hero Banner */
+        .news-hero {
+            background: linear-gradient(135deg, rgba(11, 94, 215, 0.85) 0%, rgba(33, 150, 243, 0.8) 100%), url('https://images.unsplash.com/photo-1585435557343-3b092031d5ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+        
+        /* Section Title */
+        .section-title {
+            position: relative;
+            margin-bottom: 40px;
+            font-weight: 700;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            bottom: -10px;
+            left: 0;
+            border-radius: 5px;
+        }
+        
+        /* Cards */
+        .card-custom {
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            height: 100%;
+            background: white;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .card-custom::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(135deg, var(--primary), #1e88e5);
+            bottom: 0;
+            left: 0;
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+        
+        .card-custom:hover::before {
+            height: 100%;
+            top: 0;
+        }
+        
+        .card-custom:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .card-custom:hover .card-title,
+        .card-custom:hover .card-text,
+        .card-custom:hover .badge {
+            color: white;
+        }
+        
+        .card-custom:hover .btn {
+            color: white;
+            border-color: white;
+        }
+        
+        .card-img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+            transition: all 0.4s ease;
+        }
+        
+        .card-custom:hover .card-img {
+            transform: scale(1.05);
+        }
+        
+        .card-body-custom {
+            padding: 20px;
+        }
+        
+        .badge-date {
+            background: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+        
+        .badge-category {
+            background: var(--accent);
+            color: #333;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .card-custom:hover .badge-category {
+            background: white;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            transition: all 0.4s ease;
+        }
+        
+        .card-text {
+            color: #666;
+            margin-bottom: 15px;
+            transition: all 0.4s ease;
+        }
+        
+        /* Sidebar */
+        .sidebar-card {
+            padding: 25px;
+            border-radius: 12px;
+            transition: all 0.4s ease;
+            background: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+        
+        .sidebar-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+        
+        .sidebar-title {
+            position: relative;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .sidebar-title::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            bottom: -8px;
+            left: 0;
+            border-radius: 3px;
+        }
+        
+        .filter-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .filter-list li {
+            margin-bottom: 8px;
+        }
+        
+        .filter-list a {
+            display: block;
+            padding: 8px 12px;
+            border-radius: 6px;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-list a:hover, .filter-list a.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(11, 94, 215, 0.85) 0%, rgba(33, 150, 243, 0.8) 100%);
+            padding: 70px 0;
+            color: white;
+            text-align: center;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+        
+        .cta-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .cta-description {
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn-cta {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: linear-gradient(45deg, var(--accent), #ffcd39);
+            border: none;
+            color: #333;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-title {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            display: block;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+            text-decoration: none;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-3px);
+            background: var(--primary);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .cta-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container max-w-6xl">
+            <a class="navbar-brand" href="#">Pharmacy College</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="courses.html">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="research.html">Research</a></li>
+                    <li class="nav-item"><a class="nav-link" href="admission.html">Admissions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="departments.html">Departments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="faculty.html">Faculty</a></li>
+                    <li class="nav-item"><a class="nav-link" href="infrastructure.html">Infrastructure</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="news-hero pt-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1 class="hero-title">Latest News & Events</h1>
+                    <p class="hero-subtitle">Stay updated with the latest happenings, achievements, and upcoming events at Pharmacy College</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- News Grid -->
+                <div class="col-lg-8">
+                    <h2 class="section-title">Latest News</h2>
+                    <div class="row">
+                        <!-- News Item 1 -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card-custom fade-in">
+                                <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img" alt="Pharmacy Conference">
+                                <div class="card-body-custom">
+                                    <span class="badge badge-date">June 15, 2023</span>
+                                    <span class="badge badge-category">Conference</span>
+                                    <h3 class="card-title">International Pharmacy Conference 2023</h3>
+                                    <p class="card-text">Leading experts discussed innovations in pharmaceutical sciences and patient care.</p>
+                                    <a href="#" class="btn btn-outline-primary btn-sm">Read More</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- News Item 2 -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card-custom fade-in">
+                                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img" alt="Research Grant">
+                                <div class="card-body-custom">
+                                    <span class="badge badge-date">May 28, 2023</span>
+                                    <span class="badge badge-category">Research</span>
+                                    <h3 class="card-title">Research Grant for Cancer Drug Development</h3>
+                                    <p class="card-text">Faculty receives grant for innovative cancer treatment research.</p>
+                                    <a href="#" class="btn btn-outline-primary btn-sm">Read More</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- News Item 3 -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card-custom fade-in">
+                                <img src="https://images.unsplash.com/photo-1576671414121-aa0b82b22d46?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img" alt="Graduation">
+                                <div class="card-body-custom">
+                                    <span class="badge badge-date">May 10, 2023</span>
+                                    <span class="badge badge-category">Achievement</span>
+                                    <h3 class="card-title">Graduation Ceremony 2023</h3>
+                                    <p class="card-text">Over 200 students graduated in a ceremony attended by industry leaders.</p>
+                                    <a href="#" class="btn btn-outline-primary btn-sm">Read More</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- News Item 4 -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card-custom fade-in">
+                                <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img" alt="Workshop">
+                                <div class="card-body-custom">
+                                    <span class="badge badge-date">April 22, 2023</span>
+                                    <span class="badge badge-category">Workshop</span>
+                                    <h3 class="card-title">Clinical Pharmacy Workshop</h3>
+                                    <p class="card-text">Two-day workshop focused on patient counseling and clinical decision making.</p>
+                                    <a href="#" class="btn btn-outline-primary btn-sm">Read More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Upcoming Events -->
+                    <h2 class="section-title mt-5">Upcoming Events</h2>
+                    <div class="row">
+                        <!-- Event 1 -->
+                        <div class="col-md-4 mb-4">
+                            <div class="card-custom fade-in">
+                                <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img" alt="Career Fair">
+                                <div class="card-body-custom">
+                                    <span class="badge badge-date">July 15, 2023</span>
+                                    <h3 class="card-title">Pharmacy Career Fair</h3>
+                                    <p class="card-text">Meet recruiters from top pharmaceutical companies.</p>
+                                    <a href="#" class="btn btn-outline-primary btn-sm">Register Now</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Event 2 -->
+                        <div class="col-md-4 mb-4">
+                            <div class="card-custom fade-in">
+                                <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img" alt="Research Symposium">
+                                <div class="card-body-custom">
+                                    <span class="badge badge-date">July 22, 2023</span>
+                                    <h3 class="card-title">Drug Discovery Symposium</h3>
+                                    <p class="card-text">Presentations on latest advancements in drug discovery.</p>
+                                    <a href="#" class="btn btn-outline-primary btn-sm">Register Now</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Event 3 -->
+                        <div class="col-md-4 mb-4">
+                            <div class="card-custom fade-in">
+                                <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img" alt="Clinical Trial Workshop">
+                                <div class="card-body-custom">
+                                    <span class="badge badge-date">August 5, 2023</span>
+                                    <h3 class="card-title">Clinical Trial Workshop</h3>
+                                    <p class="card-text">Hands-on workshop on clinical trial design principles.</p>
+                                    <a href="#" class="btn btn-outline-primary btn-sm">Register Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <div class="sidebar-card fade-in">
+                        <h3 class="sidebar-title">Filter by Category</h3>
+                        <ul class="filter-list">
+                            <li><a href="#" class="active">All News & Events</a></li>
+                            <li><a href="#">Workshops</a></li>
+                            <li><a href="#">Conferences</a></li>
+                            <li><a href="#">Achievements</a></li>
+                            <li><a href="#">Research</a></li>
+                            <li><a href="#">Partnerships</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sidebar-card fade-in">
+                        <h3 class="sidebar-title">Subscribe to Updates</h3>
+                        <p class="small">Get the latest news and event updates directly to your inbox.</p>
+                        <div class="mb-3">
+                            <input type="email" class="form-control form-control-sm" placeholder="Your Email">
+                        </div>
+                        <button class="btn btn-primary btn-sm w-100">Subscribe</button>
+                    </div>
+                    
+                    <div class="sidebar-card fade-in">
+                        <h3 class="sidebar-title">Quick Links</h3>
+                        <ul class="filter-list">
+                            <li><a href="#">Academic Calendar</a></li>
+                            <li><a href="#">Event Calendar</a></li>
+                            <li><a href="#">Photo Gallery</a></li>
+                            <li><a href="#">Press Releases</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="cta-section fade-in">
+                <h2 class="cta-title">Have an Event to Share?</h2>
+                <p class="cta-description">Submit your event details to be featured on our news and events page.</p>
+                <a href="#" class="btn btn-cta">Submit Your Event</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="footer-title">Pharmacy College</h5>
+                    <p class="small">Shaping the future of pharmacy education through excellence in teaching, research, and innovation.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About</a>
+                        <a href="courses.html">Courses</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Contact Info</h5>
+                    <div class="footer-links">
+                        <p class="small mb-2"><i class="fas fa-map-marker-alt me-2"></i> Pharmacy College Road, HYD</p>
+                        <p class="small mb-2"><i class="fas fa-phone me-2"></i> +91 40 1234 5678</p>
+                        <p class="small mb-2"><i class="fas fa-envelope me-2"></i> info@pharmacycollege.edu</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <p class="small">Subscribe for latest updates.</p>
+                    <div class="input-group input-group-sm mb-3">
+                        <input type="email" class="form-control" placeholder="Your Email">
+                        <button class="btn btn-primary" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p class="small mb-0">&copy; 2023 Pharmacy College. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = function() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 100;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            };
+            
+            // Initial check
+            fadeInOnScroll();
+            
+            // Check on scroll
+            window.addEventListener('scroll', fadeInOnScroll);
+            
+            // Navbar background on scroll
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    document.querySelector('.navbar').classList.add('scrolled');
+                } else {
+                    document.querySelector('.navbar').classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

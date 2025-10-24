@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses & Programs | Pharmacy College</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0B5ED7;
+            --accent: #FFC107;
+            --light-bg: #f8f9fa;
+            --dark: #1a1a1a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        }
+        
+        /* Floating Particles Background */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(11, 94, 215, 0.1);
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        /* Header */
+        .navbar {
+            padding: 20px 0;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .navbar.scrolled {
+            padding: 12px 0;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 32px;
+            background: linear-gradient(45deg, var(--primary), #1e88e5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .navbar-brand::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            bottom: -5px;
+            left: 0;
+            transition: width 0.5s ease;
+        }
+        
+        .navbar-brand:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            color: #333 !important;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        
+        .nav-link:hover::before, .nav-link.active::before {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .courses-hero {
+            background: linear-gradient(135deg, rgba(11, 94, 215, 0.85) 0%, rgba(33, 150, 243, 0.8) 100%), url('https://images.unsplash.com/photo-1576671414121-aa0b82b22d46?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .courses-hero-content {
+            z-index: 2;
+            position: relative;
+        }
+        
+        .courses-hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        /* Course Tabs */
+        .courses-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 50px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 60px;
+            font-weight: 700;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            bottom: -15px;
+            left: 0;
+            border-radius: 5px;
+        }
+        
+        .course-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+            border-bottom: 1px solid #eaeaea;
+            padding-bottom: 20px;
+        }
+        
+        .course-tab {
+            padding: 12px 25px;
+            margin: 0 10px 10px;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #555;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .course-tab::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(135deg, var(--primary), #1e88e5);
+            bottom: 0;
+            left: 0;
+            transition: all 0.4s ease;
+            z-index: -1;
+            border-radius: 50px;
+        }
+        
+        .course-tab:hover, .course-tab.active {
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .course-tab:hover::before, .course-tab.active::before {
+            height: 100%;
+            top: 0;
+        }
+        
+        /* Course Cards */
+        .course-card {
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            background: white;
+            height: 100%;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .course-card::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(135deg, var(--primary), #1e88e5);
+            bottom: 0;
+            left: 0;
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+        
+        .course-card:hover::before {
+            height: 100%;
+            top: 0;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .course-card:hover .course-icon,
+        .course-card:hover .course-title,
+        .course-card:hover .course-duration,
+        .course-card:hover .course-eligibility,
+        .course-card:hover .course-features li {
+            color: white;
+        }
+        
+        .course-card:hover .btn {
+            border-color: white;
+            color: white;
+        }
+        
+        .course-icon {
+            font-size: 60px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            transition: all 0.5s ease;
+        }
+        
+        .course-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            transition: all 0.5s ease;
+        }
+        
+        .course-duration {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+            transition: all 0.5s ease;
+        }
+        
+        .course-eligibility {
+            color: #666;
+            margin-bottom: 20px;
+            transition: all 0.5s ease;
+        }
+        
+        .course-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 25px;
+        }
+        
+        .course-features li {
+            margin-bottom: 8px;
+            color: #555;
+            transition: all 0.5s ease;
+        }
+        
+        .course-features li i {
+            color: var(--primary);
+            margin-right: 10px;
+            transition: all 0.5s ease;
+        }
+        
+        .course-card:hover .course-features li i {
+            color: white;
+        }
+        
+        /* Download Prospectus CTA */
+        .prospectus-section {
+            background: linear-gradient(135deg, rgba(11, 94, 215, 0.9) 0%, rgba(33, 150, 243, 0.8) 100%);
+            color: white;
+            border-radius: 20px;
+            margin: 50px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .prospectus-section::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1585435557343-3b092031d5ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            opacity: 0.1;
+            top: 0;
+            left: 0;
+        }
+        
+        .btn-prospectus {
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-right: 20px;
+            margin-bottom: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(45deg, var(--accent), #ffcd39);
+            border: none;
+            color: #333;
+        }
+        
+        .btn-outline-light-custom {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+        }
+        
+        .btn-outline-light-custom:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            padding: 80px 0 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(11, 94, 215, 0.1) 0%, transparent 70%);
+            top: -50%;
+            left: -50%;
+            animation: pulse 10s infinite linear;
+        }
+        
+        .footer-title {
+            font-size: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            bottom: 0;
+            left: 0;
+            border-radius: 3px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            display: block;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 0;
+        }
+        
+        .footer-links a::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 15px;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover::before {
+            opacity: 1;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-icons a::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            top: 0;
+            left: -100%;
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+        
+        .social-icons a:hover::before {
+            left: 0;
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 25px;
+            margin-top: 60px;
+            text-align: center;
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .courses-hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-padding {
+                padding: 80px 0;
+            }
+            
+            .course-tab {
+                padding: 10px 20px;
+                margin: 0 5px 10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .courses-hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .btn-prospectus {
+                display: block;
+                width: 100%;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles Background -->
+    <div class="particles-container" id="particles-container"></div>
+
+    <!-- Header & Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container max-w-6xl">
+            <a class="navbar-brand" href="#">Pharmacy College</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="courses.html">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="research.html">Research</a></li>
+                    <li class="nav-item"><a class="nav-link" href="admission.html">Admissions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="departments.html">Departments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="faculty.html">Faculty</a></li>
+                    <li class="nav-item"><a class="nav-link" href="infrastructure.html">Infrastructure</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="courses-hero">
+        <div class="container max-w-6xl courses-hero-content">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1 class="courses-hero-title">Our Programs</h1>
+                    <p class="hero-subtitle">Discover our comprehensive range of pharmacy programs designed to prepare you for a successful career in healthcare and pharmaceutical sciences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="section-padding">
+        <div class="container max-w-6xl">
+            <h2 class="section-title">Academic Programs</h2>
+            
+            <!-- Course Tabs -->
+            <div class="course-tabs">
+                <button class="course-tab active" data-tab="bpharm">B.Pharm</button>
+                <button class="course-tab" data-tab="mpharm">M.Pharm</button>
+                <button class="course-tab" data-tab="pharmd">Pharm.D</button>
+                <button class="course-tab" data-tab="dpharm">D.Pharm</button>
+                <button class="course-tab" data-tab="phd">Ph.D</button>
+            </div>
+            
+            <!-- Course Content -->
+            <div class="course-content">
+                <!-- B.Pharm Courses -->
+                <div class="course-tab-content active" id="bpharm">
+                    <div class="row">
+                        <div class="col-lg-6 mb-4">
+                            <div class="course-card text-center p-4 fade-in">
+                                <div class="course-icon">
+                                    <i class="fas fa-pills"></i>
+                                </div>
+                                <h3 class="course-title">Bachelor of Pharmacy (B.Pharm)</h3>
+                                <p class="course-duration">Duration: 4 Years</p>
+                                <p class="course-eligibility">Eligibility: 10+2 with Physics, Chemistry, Biology/Mathematics</p>
+                                <ul class="course-features">
+                                    <li><i class="fas fa-check"></i> PCI Approved Program</li>
+                                    <li><i class="fas fa-check"></i> Industry-Oriented Curriculum</li>
+                                    <li><i class="fas fa-check"></i> Modern Laboratory Facilities</li>
+                                    <li><i class="fas fa-check"></i> Internship Opportunities</li>
+                                    <li><i class="fas fa-check"></i> 95% Placement Record</li>
+                                </ul>
+                                <div class="course-actions">
+                                    <a href="#" class="btn btn-outline-primary me-2">Syllabus</a>
+                                    <a href="#" class="btn btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 mb-4">
+                            <div class="course-card text-center p-4 fade-in">
+                                <div class="course-icon">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <h3 class="course-title">B.Pharm (Lateral Entry)</h3>
+                                <p class="course-duration">Duration: 3 Years</p>
+                                <p class="course-eligibility">Eligibility: D.Pharm with minimum 60% marks</p>
+                                <ul class="course-features">
+                                    <li><i class="fas fa-check"></i> Direct Entry to Second Year</li>
+                                    <li><i class="fas fa-check"></i> PCI Approved Program</li>
+                                    <li><i class="fas fa-check"></i> Advanced Pharmaceutical Sciences</li>
+                                    <li><i class="fas fa-check"></i> Industry Internship</li>
+                                    <li><i class="fas fa-check"></i> Placement Assistance</li>
+                                </ul>
+                                <div class="course-actions">
+                                    <a href="#" class="btn btn-outline-primary me-2">Syllabus</a>
+                                    <a href="#" class="btn btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- M.Pharm Courses -->
+                <div class="course-tab-content" id="mpharm">
+                    <div class="row">
+                        <div class="col-lg-4 mb-4">
+                            <div class="course-card text-center p-4 fade-in">
+                                <div class="course-icon">
+                                    <i class="fas fa-capsules"></i>
+                                </div>
+                                <h3 class="course-title">M.Pharm (Pharmaceutics)</h3>
+                                <p class="course-duration">Duration: 2 Years</p>
+                                <p class="course-eligibility">Eligibility: B.Pharm with minimum 55% marks</p>
+                                <ul class="course-features">
+                                    <li><i class="fas fa-check"></i> Advanced Drug Delivery Systems</li>
+                                    <li><i class="fas fa-check"></i> Pharmaceutical Technology</li>
+                                    <li><i class="fas fa-check"></i> Industrial Pharmacy</li>
+                                    <li><i class="fas fa-check"></i> Research Project</li>
+                                </ul>
+                                <div class="course-actions">
+                                    <a href="#" class="btn btn-outline-primary me-2">Syllabus</a>
+                                    <a href="#" class="btn btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mb-4">
+                            <div class="course-card text-center p-4 fade-in">
+                                <div class="course-icon">
+                                    <i class="fas fa-flask"></i>
+                                </div>
+                                <h3 class="course-title">M.Pharm (Pharmacology)</h3>
+                                <p class="course-duration">Duration: 2 Years</p>
+                                <p class="course-eligibility">Eligibility: B.Pharm with minimum 55% marks</p>
+                                <ul class="course-features">
+                                    <li><i class="fas fa-check"></i> Clinical Pharmacology</li>
+                                    <li><i class="fas fa-check"></i> Drug Discovery & Development</li>
+                                    <li><i class="fas fa-check"></i> Toxicology Studies</li>
+                                    <li><i class="fas fa-check"></i> Research Project</li>
+                                </ul>
+                                <div class="course-actions">
+                                    <a href="#" class="btn btn-outline-primary me-2">Syllabus</a>
+                                    <a href="#" class="btn btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mb-4">
+                            <div class="course-card text-center p-4 fade-in">
+                                <div class="course-icon">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <h3 class="course-title">M.Pharm (Pharmaceutical Analysis)</h3>
+                                <p class="course-duration">Duration: 2 Years</p>
+                                <p class="course-eligibility">Eligibility: B.Pharm with minimum 55% marks</p>
+                                <ul class="course-features">
+                                    <li><i class="fas fa-check"></i> Advanced Analytical Techniques</li>
+                                    <li><i class="fas fa-check"></i> Quality Assurance</li>
+                                    <li><i class="fas fa-check"></i> Regulatory Affairs</li>
+                                    <li><i class="fas fa-check"></i> Research Project</li>
+                                </ul>
+                                <div class="course-actions">
+                                    <a href="#" class="btn btn-outline-primary me-2">Syllabus</a>
+                                    <a href="#" class="btn btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pharm.D Courses -->
+                <div class="course-tab-content" id="pharmd">
+                    <div class="row">
+                        <div class="col-lg-6 mb-4">
+                            <div class="course-card text-center p-4 fade-in">
+                                <div class="course-icon">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <h3 class="course-title">Pharm.D (Doctor of Pharmacy)</h3>
+                                <p class="course-duration">Duration: 6 Years</p>
+                                <p class="course-eligibility">Eligibility: 10+2 with Physics, Chemistry, Biology</p>
+                                <ul class="course-features">
+                                    <li><i class="fas fa-check"></i> Clinical Pharmacy Focus</li>
+                                    <li><i class="fas fa-check"></i> Patient Care Orientation</li>
+                                    <li><i class="fas fa-check"></i> Hospital & Clinical Training</li>
+                                    <li><i class="fas fa-check"></i> Research Project</li>
+                                    <li><i class="fas fa-check"></i> International Opportunities</li>
+                                </ul>
+                                <div class="course-actions">
+                                    <a href="#" class="btn btn-outline-primary me-2">Syllabus</a>
+                                    <a href="#" class="btn btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 mb-4">
+                            <div class="course-card text-center p-4 fade-in">
+                                <div class="course-icon">
+                                    <i class="fas fa-stethoscope"></i>
+                                </div>
+                                <h3 class="course-title">Pharm.D (Post Baccalaureate)</h3>
+                                <p class="course-duration">Duration: 3 Years</p>
+                                <p class="course-eligibility">Eligibility: B.Pharm with minimum 55% marks</p>
+                                <ul class="course-features">
+                                    <li><i class="fas fa-check"></i> Advanced Clinical Training</li>
+                                    <li><i class="fas fa-check"></i> Therapeutic Drug Monitoring</li>
+                                    <li><i class="fas fa-check"></i> Hospital Pharmacy Management</li>
+                                    <li><i class="fas fa-check"></i> Research Project</li>
+                                    <li><i class="fas fa-check"></i> Global Career Opportunities</li>
+                                </ul>
+                                <div class="course-actions">
+                                    <a href="#" class="btn btn-outline-primary me-2">Syllabus</a>
+                                    <a href="#" class="btn btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- D.Pharm Courses -->
+                <div class="course-tab-content" id="dpharm">
+                    <div class="row">
+                        <div class="col-lg-8 mx-auto">
+                            <div class="course-card text-center p-4 fade-in">
+                                <div class="course-icon">
+                                    <i class="fas fa-mortar-pestle"></i>
+                                </div>
+                                <h3 class="course-title">Diploma in Pharmacy (D.Pharm)</h3>
+                                <p class="course-duration">Duration: 2 Years</p>
+                                <p class="course-eligibility">Eligibility: 10+2 with Physics, Chemistry, Biology/Mathematics</p>
+                                <ul class="course-features">
+                                    <li><i class="fas fa-check"></i> PCI Approved Program</li>
+                                    <li><i class="fas fa-check"></i> Foundation in Pharmacy Practice</li>
+                                    <li><i class="fas fa-check"></i> Community Pharmacy Focus</li>
+                                    <li><i class="fas fa-check"></i> Hospital Training</li>
+                                    <li><i class="fas fa-check"></i> Pathway to B.Pharm</li>
+                                </ul>
+                                <div class="course-actions">
+                                    <a href="#" class="btn btn-outline-primary me-2">Syllabus</a>
+                                    <a href="#" class="btn btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ph.D Courses -->
+                <div class="course-tab-content" id="phd">
+                    <div class="row">
+                        <div class="col-lg-4 mb-4">
+                            <div class="course-card text-center p-4 fade-in">
+                                <div class="course-icon">
+                                    <i class="fas fa-microscope"></i>
+                                </div>
+                                <h3 class="course-title">Ph.D (Pharmaceutical Sciences)</h3>
+                                <p class="course-duration">Duration: 3-5 Years</p>
+                                <p class="course-eligibility">Eligibility: M.Pharm with minimum 60% marks</p>
+                                <ul class="course-features">
+                                    <li><i class="fas fa-check"></i> Research Intensive Program</li>
+                                    <li><i class="fas fa-check"></i> Interdisciplinary Research</li>
+                                    <li><i class="fas fa-check"></i> Publication Opportunities</li>
+                                    <li><i class="fas fa-check"></i> International Collaborations</li>
+                                </ul>
+                                <div class="course-actions">
+                                    <a href="#" class="btn btn-outline-primary me-2">Syllabus</a>
+                                    <a href="#" class="btn btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mb-4">
+                            <div class="course-card text-center p-4 fade-in">
+                                <div class="course-icon">
+                                    <i class="fas fa-dna"></i>
+                                </div>
+                                <h3 class="course-title">Ph.D (Pharmacology)</h3>
+                                <p class="course-duration">Duration: 3-5 Years</p>
+                                <p class="course-eligibility">Eligibility: M.Pharm/MTech/MSc with minimum 60% marks</p>
+                                <ul class="course-features">
+                                    <li><i class="fas fa-check"></i> Advanced Research Methodology</li>
+                                    <li><i class="fas fa-check"></i> Drug Discovery Focus</li>
+                                    <li><i class="fas fa-check"></i> Molecular Pharmacology</li>
+                                    <li><i class="fas fa-check"></i> Collaborative Projects</li>
+                                </ul>
+                                <div class="course-actions">
+                                    <a href="#" class="btn btn-outline-primary me-2">Syllabus</a>
+                                    <a href="#" class="btn btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mb-4">
+                            <div class="course-card text-center p-4 fade-in">
+                                <div class="course-icon">
+                                    <i class="fas fa-tablets"></i>
+                                </div>
+                                <h3 class="course-title">Ph.D (Pharmaceutics)</h3>
+                                <p class="course-duration">Duration: 3-5 Years</p>
+                                <p class="course-eligibility">Eligibility: M.Pharm with minimum 60% marks</p>
+                                <ul class="course-features">
+                                    <li><i class="fas fa-check"></i> Novel Drug Delivery Systems</li>
+                                    <li><i class="fas fa-check"></i> Nanotechnology Applications</li>
+                                    <li><i class="fas fa-check"></i> Formulation Development</li>
+                                    <li><i class="fas fa-check"></i> Industry Partnerships</li>
+                                </ul>
+                                <div class="course-actions">
+                                    <a href="#" class="btn btn-outline-primary me-2">Syllabus</a>
+                                    <a href="#" class="btn btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Prospectus CTA -->
+    <section class="section-padding">
+        <div class="container max-w-6xl">
+            <div class="prospectus-section p-5 text-center fade-in">
+                <h2 class="mb-4">Download Our Prospectus</h2>
+                <p class="mb-4 lead">Get detailed information about all our programs, admission process, fee structure, scholarships, and campus facilities.</p>
+                <div class="mt-4">
+                    <a href="#" class="btn btn-prospectus btn-primary-custom"><i class="fas fa-download me-2"></i>Download Prospectus</a>
+                    <a href="#" class="btn btn-prospectus btn-outline-light-custom"><i class="fas fa-phone me-2"></i>Contact Admissions</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container max-w-6xl">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="footer-title">Pharmacy College</h5>
+                    <p>Shaping the future of pharmacy education through excellence in teaching, research, and innovation.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About Us</a>
+                        <a href="courses.html">Courses</a>
+                        <a href="research.html">Research</a>
+                        <a href="#">Admissions</a>
+                        <a href="#">Contact</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Contact Info</h5>
+                    <div class="footer-links">
+                        <p><i class="fas fa-map-marker-alt me-2"></i> Pharmacy College Road, HYD, Telangana 500001</p>
+                        <p><i class="fas fa-phone me-2"></i> +91 40 1234 5678</p>
+                        <p><i class="fas fa-envelope me-2"></i> info@pharmacycollege.edu</p>
+                        <p><i class="fas fa-clock me-2"></i> Mon-Fri: 9:00 AM - 5:00 PM</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Admissions Help</h5>
+                    <p>Have questions about our programs or admission process? Contact our admissions team.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Your Email">
+                        <button class="btn btn-primary" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Pharmacy College. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size between 5px and 15px
+                const size = Math.random() * 10 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random opacity
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                
+                // Random animation duration
+                const duration = Math.random() * 30 + 20;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Random delay
+                const delay = Math.random() * 10;
+                particle.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // Course Tabs Functionality
+        function initCourseTabs() {
+            const tabs = document.querySelectorAll('.course-tab');
+            const contents = document.querySelectorAll('.course-tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    tab.classList.add('active');
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // Trigger fade-in animations for new content
+                    const newContent = document.getElementById(tabId);
+                    const fadeElements = newContent.querySelectorAll('.fade-in');
+                    fadeElements.forEach(el => {
+                        el.classList.remove('visible');
+                        setTimeout(() => {
+                            el.classList.add('visible');
+                        }, 100);
+                    });
+                });
+            });
+        }
+        
+        // Scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            initCourseTabs();
+            
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = function() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            };
+            
+            // Initial check
+            fadeInOnScroll();
+            
+            // Check on scroll
+            window.addEventListener('scroll', fadeInOnScroll);
+            
+            // Navbar background on scroll
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    document.querySelector('.navbar').classList.add('scrolled');
+                } else {
+                    document.querySelector('.navbar').classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

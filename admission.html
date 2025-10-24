@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions | Pharmacy College</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0B5ED7;
+            --accent: #FFC107;
+            --light-bg: #f8f9fa;
+            --dark: #1a1a1a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        }
+        
+        /* Floating Particles Background */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(11, 94, 215, 0.1);
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        /* Header */
+        .navbar {
+            padding: 20px 0;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .navbar.scrolled {
+            padding: 12px 0;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 32px;
+            background: linear-gradient(45deg, var(--primary), #1e88e5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .navbar-brand::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            bottom: -5px;
+            left: 0;
+            transition: width 0.5s ease;
+        }
+        
+        .navbar-brand:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            color: #333 !important;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        
+        .nav-link:hover::before, .nav-link.active::before {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .admissions-hero {
+            background: linear-gradient(135deg, rgba(11, 94, 215, 0.85) 0%, rgba(33, 150, 243, 0.8) 100%), url('https://images.unsplash.com/photo-1576671414121-aa0b82b22d46?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .admissions-hero-content {
+            z-index: 2;
+            position: relative;
+        }
+        
+        .admissions-hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        /* Eligibility Section */
+        .eligibility-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 50px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 60px;
+            font-weight: 700;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            bottom: -15px;
+            left: 0;
+            border-radius: 5px;
+        }
+        
+        .eligibility-card {
+            padding: 40px 30px;
+            border-radius: 15px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .eligibility-card::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(135deg, var(--primary), #1e88e5);
+            bottom: 0;
+            left: 0;
+            transition: all 0.5s ease;
+            z-index: -1;
+            border-radius: 15px;
+        }
+        
+        .eligibility-card:hover::before {
+            height: 100%;
+            top: 0;
+        }
+        
+        .eligibility-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            color: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .eligibility-card:hover .eligibility-icon,
+        .eligibility-card:hover h3 {
+            color: white;
+        }
+        
+        .eligibility-icon {
+            font-size: 50px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            transition: all 0.5s ease;
+        }
+        
+        /* Application Process */
+        .process-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 50px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .process-timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .process-timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--primary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+        }
+        
+        .process-step {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .process-step:nth-child(odd) {
+            left: 0;
+        }
+        
+        .process-step:nth-child(even) {
+            left: 50%;
+        }
+        
+        .process-step::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -13px;
+            background-color: white;
+            border: 4px solid var(--primary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .process-step:nth-child(even)::after {
+            left: -13px;
+        }
+        
+        .process-content {
+            padding: 20px 30px;
+            background-color: white;
+            position: relative;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .process-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), #1e88e5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Fee Structure */
+        .fee-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 50px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .fee-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .fee-table thead {
+            background: linear-gradient(135deg, var(--primary), #1e88e5);
+            color: white;
+        }
+        
+        .fee-table th {
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .fee-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .fee-table tbody tr {
+            transition: all 0.3s ease;
+        }
+        
+        .fee-table tbody tr:hover {
+            background-color: rgba(11, 94, 215, 0.05);
+            transform: translateX(5px);
+        }
+        
+        /* Scholarships Section */
+        .scholarships-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 50px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .scholarship-card {
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .scholarship-card::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(135deg, var(--primary), #1e88e5);
+            bottom: 0;
+            left: 0;
+            transition: all 0.5s ease;
+            z-index: -1;
+            border-radius: 15px;
+        }
+        
+        .scholarship-card:hover::before {
+            height: 100%;
+            top: 0;
+        }
+        
+        .scholarship-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            color: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .scholarship-card:hover .scholarship-icon,
+        .scholarship-card:hover h4 {
+            color: white;
+        }
+        
+        .scholarship-icon {
+            font-size: 50px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            transition: all 0.5s ease;
+        }
+        
+        /* Important Dates */
+        .dates-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 50px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .date-card {
+            padding: 25px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .date-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(11, 94, 215, 0.9) 0%, rgba(33, 150, 243, 0.8) 100%);
+            color: white;
+            border-radius: 20px;
+            margin: 50px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1585435557343-3b092031d5ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            opacity: 0.1;
+            top: 0;
+            left: 0;
+        }
+        
+        .btn-cta {
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-right: 20px;
+            margin-bottom: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(45deg, var(--accent), #ffcd39);
+            border: none;
+            color: #333;
+        }
+        
+        .btn-outline-light-custom {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+        }
+        
+        .btn-outline-light-custom:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            padding: 80px 0 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(11, 94, 215, 0.1) 0%, transparent 70%);
+            top: -50%;
+            left: -50%;
+            animation: pulse 10s infinite linear;
+        }
+        
+        .footer-title {
+            font-size: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            bottom: 0;
+            left: 0;
+            border-radius: 3px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            display: block;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 0;
+        }
+        
+        .footer-links a::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 15px;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover::before {
+            opacity: 1;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-icons a::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            top: 0;
+            left: -100%;
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+        
+        .social-icons a:hover::before {
+            left: 0;
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 25px;
+            margin-top: 60px;
+            text-align: center;
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .admissions-hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-padding {
+                padding: 80px 0;
+            }
+            
+            .process-timeline::after {
+                left: 31px;
+            }
+            
+            .process-step {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .process-step:nth-child(even) {
+                left: 0;
+            }
+            
+            .process-step::after {
+                left: 18px;
+            }
+            
+            .process-step:nth-child(odd)::after, 
+            .process-step:nth-child(even)::after {
+                left: 18px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .admissions-hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .btn-cta {
+                display: block;
+                width: 100%;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles Background -->
+    <div class="particles-container" id="particles-container"></div>
+
+    
+    <!-- Header & Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container max-w-6xl">
+            <a class="navbar-brand" href="#">Pharmacy College</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="courses.html">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="research.html">Research</a></li>
+                    <li class="nav-item"><a class="nav-link" href="admission.html">Admissions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="departments.html">Departments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="faculty.html">Faculty</a></li>
+                    <li class="nav-item"><a class="nav-link" href="infrastructure.html">Infrastructure</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="admissions-hero">
+        <div class="container max-w-6xl admissions-hero-content">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1 class="admissions-hero-title">Join Our Pharmacy Community</h1>
+                    <p class="hero-subtitle">Begin your journey to become a healthcare leader with our world-class pharmacy programs and supportive learning environment.</p>
+                    <div class="hero-buttons mt-4">
+                        <a href="#apply" class="btn btn-hero btn-primary-custom">Apply Now Online</a>
+                        <a href="#process" class="btn btn-hero btn-outline-light-custom">View Admission Process</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility & Criteria -->
+    <section class="section-padding">
+        <div class="container max-w-6xl">
+            <h2 class="section-title">Eligibility & Criteria</h2>
+            <p class="text-center text-muted mb-5">Our programs have specific eligibility requirements to ensure students are prepared for academic success</p>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="eligibility-card fade-in">
+                        <div class="eligibility-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h3>B.Pharm</h3>
+                        <ul class="mt-4">
+                            <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> 10+2 with Physics, Chemistry, and Biology/Mathematics</li>
+                            <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Minimum 50% aggregate marks (45% for reserved categories)</li>
+                            <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Valid score in state/national entrance exam</li>
+                            <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Age limit: 17-25 years</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="eligibility-card fade-in">
+                        <div class="eligibility-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>M.Pharm</h3>
+                        <ul class="mt-4">
+                            <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> B.Pharm degree from a recognized institution</li>
+                            <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Minimum 55% aggregate marks (50% for reserved categories)</li>
+                            <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Valid GPAT score or college entrance test</li>
+                            <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Specialization-specific prerequisites</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="eligibility-card fade-in">
+                        <div class="eligibility-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3>Pharm.D</h3>
+                        <ul class="mt-4">
+                            <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> 10+2 with Physics, Chemistry, and Biology</li>
+                            <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Minimum 60% aggregate marks</li>
+                            <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Valid score in national/state entrance exam</li>
+                            <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> For Pharm.D (PB): B.Pharm with minimum 55%</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Process -->
+    <section id="process" class="section-padding bg-light">
+        <div class="container max-w-6xl">
+            <h2 class="section-title">Application Process</h2>
+            <p class="text-center text-muted mb-5">Follow these simple steps to complete your application and join our pharmacy community</p>
+            
+            <div class="process-timeline">
+                <!-- Step 1 -->
+                <div class="process-step fade-in">
+                    <div class="process-content">
+                        <div class="step-number">1</div>
+                        <h4>Check Eligibility & Apply Online</h4>
+                        <p>Review the eligibility criteria for your desired program and submit the online application form with required documents.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="process-step fade-in">
+                    <div class="process-content">
+                        <div class="step-number">2</div>
+                        <h4>Entrance Examination</h4>
+                        <p>Appear for the Pharmacy College Entrance Test (PCET) or submit valid GPAT scores as applicable to your program.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="process-step fade-in">
+                    <div class="process-content">
+                        <div class="step-number">3</div>
+                        <h4>Counseling & Interview</h4>
+                        <p>Shortlisted candidates will be called for counseling session and personal interview with faculty members.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="process-step fade-in">
+                    <div class="process-content">
+                        <div class="step-number">4</div>
+                        <h4>Admission Offer & Fee Payment</h4>
+                        <p>Successful candidates will receive admission offers and must complete the fee payment process to secure their seat.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 5 -->
+                <div class="process-step fade-in">
+                    <div class="process-content">
+                        <div class="step-number">5</div>
+                        <h4>Document Verification & Enrollment</h4>
+                        <p>Submit original documents for verification and complete the enrollment process to officially join Pharmacy College.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fee Structure -->
+    <section class="section-padding">
+        <div class="container max-w-6xl">
+            <h2 class="section-title">Fee Structure</h2>
+            <p class="text-center text-muted mb-5">Transparent fee structure for all our programs (per annum)</p>
+            
+            <div class="table-responsive fade-in">
+                <table class="fee-table">
+                    <thead>
+                        <tr>
+                            <th>Program</th>
+                            <th>Tuition Fee</th>
+                            <th>Development Fee</th>
+                            <th>Other Charges</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>B.Pharm</strong></td>
+                            <td>₹85,000</td>
+                            <td>₹15,000</td>
+                            <td>₹10,000</td>
+                            <td><strong>₹1,10,000</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>M.Pharm</strong></td>
+                            <td>₹1,05,000</td>
+                            <td>₹20,000</td>
+                            <td>₹12,000</td>
+                            <td><strong>₹1,37,000</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pharm.D</strong></td>
+                            <td>₹1,25,000</td>
+                            <td>₹25,000</td>
+                            <td>₹15,000</td>
+                            <td><strong>₹1,65,000</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>D.Pharm</strong></td>
+                            <td>₹60,000</td>
+                            <td>₹10,000</td>
+                            <td>₹8,000</td>
+                            <td><strong>₹78,000</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ph.D</strong></td>
+                            <td>₹75,000</td>
+                            <td>₹15,000</td>
+                            <td>₹10,000</td>
+                            <td><strong>₹1,00,000</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-4 text-center fade-in">
+                <p class="text-muted"><small>* Hostel fees and other accommodation charges are separate. Payment can be made in installments as per college policy.</small></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scholarships & Financial Aid -->
+    <section class="section-padding bg-light">
+        <div class="container max-w-6xl">
+            <h2 class="section-title">Scholarships & Financial Aid</h2>
+            <p class="text-center text-muted mb-5">We offer various scholarships and financial assistance programs to support deserving students</p>
+            
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="scholarship-card fade-in">
+                        <div class="scholarship-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h4>Merit Scholarship</h4>
+                        <p>Awarded to students with outstanding academic performance in qualifying examinations.</p>
+                        <ul class="mt-3">
+                            <li><i class="fas fa-star me-2"></i> Top 10 rank holders: 100% tuition fee waiver</li>
+                            <li><i class="fas fa-star me-2"></i> 95% and above: 75% tuition fee waiver</li>
+                            <li><i class="fas fa-star me-2"></i> 90-94%: 50% tuition fee waiver</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="scholarship-card fade-in">
+                        <div class="scholarship-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h4>Need-Based Scholarship</h4>
+                        <p>Financial assistance for students from economically disadvantaged backgrounds.</p>
+                        <ul class="mt-3">
+                            <li><i class="fas fa-star me-2"></i> Family income below ₹3 LPA: Up to 100% fee waiver</li>
+                            <li><i class="fas fa-star me-2"></i> Family income ₹3-5 LPA: Up to 75% fee waiver</li>
+                            <li><i class="fas fa-star me-2"></i> Requires submission of income certificate</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="scholarship-card fade-in">
+                        <div class="scholarship-icon">
+                            <i class="fas fa-female"></i>
+                        </div>
+                        <h4>Women in Pharmacy</h4>
+                        <p>Special scholarship to encourage female students in pharmaceutical sciences.</p>
+                        <ul class="mt-3">
+                            <li><i class="fas fa-star me-2"></i> 25% tuition fee waiver for all female students</li>
+                            <li><i class="fas fa-star me-2"></i> Additional benefits for rural female students</li>
+                            <li><i class="fas fa-star me-2"></i> Mentorship and career guidance programs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-lg-8 mx-auto fade-in">
+                    <div class="bg-primary text-white rounded-lg p-5 text-center">
+                        <h3 class="mb-3">Education Loans</h3>
+                        <p class="mb-4">We have tie-ups with leading banks to provide education loans at competitive interest rates with flexible repayment options.</p>
+                        <a href="#" class="btn btn-light">Learn More About Loans</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Important Dates -->
+    <section class="section-padding">
+        <div class="container max-w-6xl">
+            <h2 class="section-title">Important Dates</h2>
+            <p class="text-center text-muted mb-5">Mark your calendar with these key dates for the admission cycle</p>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="date-card fade-in">
+                        <h4 class="text-primary">Application Timeline</h4>
+                        <ul class="mt-3">
+                            <li class="d-flex justify-content-between py-2 border-bottom">
+                                <span>Application Portal Opens</span>
+                                <span class="fw-bold">January 15, 2024</span>
+                            </li>
+                            <li class="d-flex justify-content-between py-2 border-bottom">
+                                <span>Last Date for Application</span>
+                                <span class="fw-bold">April 30, 2024</span>
+                            </li>
+                            <li class="d-flex justify-content-between py-2 border-bottom">
+                                <span>Entrance Exam (PCET)</span>
+                                <span class="fw-bold">May 20, 2024</span>
+                            </li>
+                            <li class="d-flex justify-content-between py-2 border-bottom">
+                                <span>Interview & Counseling</span>
+                                <span class="fw-bold">June 10-20, 2024</span>
+                            </li>
+                            <li class="d-flex justify-content-between py-2">
+                                <span>Final Merit List</span>
+                                <span class="fw-bold">June 30, 2024</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="date-card fade-in">
+                        <h4 class="text-accent">Academic Calendar</h4>
+                        <ul class="mt-3">
+                            <li class="d-flex justify-content-between py-2 border-bottom">
+                                <span>Commencement of Classes</span>
+                                <span class="fw-bold">August 1, 2024</span>
+                            </li>
+                            <li class="d-flex justify-content-between py-2 border-bottom">
+                                <span>Mid-Term Examinations</span>
+                                <span class="fw-bold">October 15-25, 2024</span>
+                            </li>
+                            <li class="d-flex justify-content-between py-2 border-bottom">
+                                <span>Winter Break</span>
+                                <span class="fw-bold">December 20 - Jan 5</span>
+                            </li>
+                            <li class="d-flex justify-content-between py-2 border-bottom">
+                                <span>Final Examinations</span>
+                                <span class="fw-bold">March 10-30, 2025</span>
+                            </li>
+                            <li class="d-flex justify-content-between py-2">
+                                <span>Next Session Begins</span>
+                                <span class="fw-bold">August 1, 2025</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="apply" class="section-padding">
+        <div class="container max-w-6xl">
+            <div class="cta-section p-5 text-center fade-in">
+                <h2 class="mb-4">Ready to Begin Your Pharmacy Journey?</h2>
+                <p class="mb-4 lead">Take the first step towards a rewarding career in pharmacy with our comprehensive programs and supportive learning environment.</p>
+                
+                <div class="mt-4">
+                    <a href="#" class="btn btn-cta btn-primary-custom"><i class="fas fa-pencil-alt me-2"></i> Apply Now Online</a>
+                    <a href="#" class="btn btn-cta btn-outline-light-custom"><i class="fas fa-download me-2"></i> Download Prospectus</a>
+                </div>
+                
+                <div class="mt-5 pt-4 border-top border-white border-opacity-25">
+                    <h4 class="mb-3">Need Assistance?</h4>
+                    <p class="mb-4">Our admissions team is here to help you with any questions about programs, eligibility, or the application process.</p>
+                    <div class="row justify-content-center">
+                        <div class="col-md-4 mb-3">
+                            <i class="fas fa-phone-alt me-2 text-accent"></i>
+                            <span>+91 40 1234 5678</span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <i class="fas fa-envelope me-2 text-accent"></i>
+                            <span>admissions@pharmacycollege.edu</span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <i class="fas fa-map-marker-alt me-2 text-accent"></i>
+                            <span>Pharmacy College Road, HYD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container max-w-6xl">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="footer-title">Pharmacy College</h5>
+                    <p>Shaping the future of pharmacy education through excellence in teaching, research, and innovation.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About Us</a>
+                        <a href="courses.html">Courses</a>
+                        <a href="research.html">Research</a>
+                        <a href="admissions.html">Admissions</a>
+                        <a href="departments.html">Departments</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Contact Info</h5>
+                    <div class="footer-links">
+                        <p><i class="fas fa-map-marker-alt me-2"></i> Pharmacy College Road, HYD, Telangana 500001</p>
+                        <p><i class="fas fa-phone me-2"></i> +91 40 1234 5678</p>
+                        <p><i class="fas fa-envelope me-2"></i> info@pharmacycollege.edu</p>
+                        <p><i class="fas fa-clock me-2"></i> Mon-Fri: 9:00 AM - 5:00 PM</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Admissions Help</h5>
+                    <p>Have questions about our programs or admission process? Contact our admissions team.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Your Email">
+                        <button class="btn btn-primary" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Pharmacy College. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size between 5px and 15px
+                const size = Math.random() * 10 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random opacity
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                
+                // Random animation duration
+                const duration = Math.random() * 30 + 20;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Random delay
+                const delay = Math.random() * 10;
+                particle.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // Scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = function() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            };
+            
+            // Initial check
+            fadeInOnScroll();
+            
+            // Check on scroll
+            window.addEventListener('scroll', fadeInOnScroll);
+            
+            // Navbar background on scroll
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    document.querySelector('.navbar').classList.add('scrolled');
+                } else {
+                    document.querySelector('.navbar').classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

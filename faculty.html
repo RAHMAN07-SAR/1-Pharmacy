@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty & Staff | Pharmacy College</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0B5ED7;
+            --accent: #FFC107;
+            --light-bg: #f8f9fa;
+            --dark: #1a1a1a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        }
+        
+        /* Floating Particles Background */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(11, 94, 215, 0.1);
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        /* Header */
+        .navbar {
+            padding: 20px 0;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .navbar.scrolled {
+            padding: 12px 0;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 32px;
+            background: linear-gradient(45deg, var(--primary), #1e88e5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .navbar-brand::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            bottom: -5px;
+            left: 0;
+            transition: width 0.5s ease;
+        }
+        
+        .navbar-brand:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            color: #333 !important;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        
+        .nav-link:hover::before, .nav-link.active::before {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .faculty-hero {
+            background: linear-gradient(135deg, rgba(11, 94, 215, 0.85) 0%, rgba(33, 150, 243, 0.8) 100%), url('https://images.unsplash.com/photo-1585435557343-3b092031d5ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .faculty-hero-content {
+            z-index: 2;
+            position: relative;
+        }
+        
+        .faculty-hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        /* Faculty Section */
+        .faculty-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 50px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 60px;
+            font-weight: 700;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            bottom: -15px;
+            left: 0;
+            border-radius: 5px;
+        }
+        
+        /* Search & Filter */
+        .search-filter-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            padding-left: 45px;
+            border-radius: 50px;
+            border: 2px solid #eaeaea;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(11, 94, 215, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            background: white;
+            border: 2px solid #eaeaea;
+            border-radius: 50px;
+            font-weight: 500;
+            color: #555;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Faculty Cards */
+        .faculty-card {
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            background: white;
+            height: 100%;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .faculty-card::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(135deg, var(--primary), #1e88e5);
+            bottom: 0;
+            left: 0;
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+        
+        .faculty-card:hover::before {
+            height: 100%;
+            top: 0;
+        }
+        
+        .faculty-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .faculty-card:hover .faculty-img {
+            transform: scale(1.1);
+        }
+        
+        .faculty-card:hover .faculty-name,
+        .faculty-card:hover .faculty-designation,
+        .faculty-card:hover .faculty-qualification,
+        .faculty-card:hover .faculty-specialization,
+        .faculty-card:hover .faculty-email {
+            color: white;
+        }
+        
+        .faculty-img-container {
+            overflow: hidden;
+            height: 280px;
+            position: relative;
+        }
+        
+        .faculty-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .faculty-department {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .faculty-info {
+            padding: 25px;
+        }
+        
+        .faculty-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            transition: all 0.5s ease;
+        }
+        
+        .faculty-designation {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+            transition: all 0.5s ease;
+        }
+        
+        .faculty-qualification {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            transition: all 0.5s ease;
+        }
+        
+        .faculty-specialization {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            transition: all 0.5s ease;
+        }
+        
+        .faculty-email {
+            color: #777;
+            font-size: 0.9rem;
+            transition: all 0.5s ease;
+        }
+        
+        .faculty-email i {
+            margin-right: 8px;
+            color: var(--primary);
+            transition: all 0.5s ease;
+        }
+        
+        .faculty-card:hover .faculty-email i {
+            color: white;
+        }
+        
+        /* Faculty Highlights */
+        .highlights-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 50px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .highlight-card {
+            text-align: center;
+            padding: 40px 25px;
+            border-radius: 15px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .highlight-card::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(135deg, var(--primary), #1e88e5);
+            bottom: 0;
+            left: 0;
+            transition: all 0.5s ease;
+            z-index: -1;
+            border-radius: 15px;
+        }
+        
+        .highlight-card:hover::before {
+            height: 100%;
+            top: 0;
+        }
+        
+        .highlight-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            color: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .highlight-card:hover .highlight-icon,
+        .highlight-card:hover h4 {
+            color: white;
+        }
+        
+        .highlight-icon {
+            font-size: 50px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            transition: all 0.5s ease;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(11, 94, 215, 0.9) 0%, rgba(33, 150, 243, 0.8) 100%);
+            color: white;
+            border-radius: 20px;
+            margin: 50px auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            opacity: 0.1;
+            top: 0;
+            left: 0;
+        }
+        
+        .btn-cta {
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-right: 20px;
+            margin-bottom: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(45deg, var(--accent), #ffcd39);
+            border: none;
+            color: #333;
+        }
+        
+        .btn-outline-light-custom {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+        }
+        
+        .btn-outline-light-custom:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            padding: 80px 0 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(11, 94, 215, 0.1) 0%, transparent 70%);
+            top: -50%;
+            left: -50%;
+            animation: pulse 10s infinite linear;
+        }
+        
+        .footer-title {
+            font-size: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            bottom: 0;
+            left: 0;
+            border-radius: 3px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            display: block;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 0;
+        }
+        
+        .footer-links a::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 15px;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover::before {
+            opacity: 1;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-icons a::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            top: 0;
+            left: -100%;
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+        
+        .social-icons a:hover::before {
+            left: 0;
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 25px;
+            margin-top: 60px;
+            text-align: center;
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .faculty-hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-padding {
+                padding: 80px 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .faculty-hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .btn-cta {
+                display: block;
+                width: 100%;
+                margin-right: 0;
+            }
+            
+            .filter-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles Background -->
+    <div class="particles-container" id="particles-container"></div>
+
+    <!-- Header & Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container max-w-6xl">
+            <a class="navbar-brand" href="#">Pharmacy College</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="courses.html">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="research.html">Research</a></li>
+                    <li class="nav-item"><a class="nav-link" href="admission.html">Admissions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="departments.html">Departments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="faculty.html">Faculty</a></li>
+                    <li class="nav-item"><a class="nav-link" href="infrastructure.html">Infrastructure</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="faculty-hero">
+        <div class="container max-w-6xl faculty-hero-content">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1 class="faculty-hero-title">Meet Our Faculty</h1>
+                    <p class="hero-subtitle">Our distinguished faculty members are dedicated to excellence in teaching, research, and mentoring the next generation of pharmacy professionals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section class="section-padding">
+        <div class="container max-w-6xl">
+            <h2 class="section-title">Our Distinguished Faculty</h2>
+            <p class="text-center text-muted mb-5">Meet the experts who are shaping the future of pharmaceutical education and research</p>
+            
+            <!-- Search & Filter Section -->
+            <div class="search-filter-container fade-in">
+                <div class="row">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <div class="search-box">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" class="form-control" id="facultySearch" placeholder="Search faculty by name, specialization, or department...">
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">All Faculty</button>
+                            <button class="filter-btn" data-filter="pharmaceutics">Pharmaceutics</button>
+                            <button class="filter-btn" data-filter="chemistry">Pharmaceutical Chemistry</button>
+                            <button class="filter-btn" data-filter="pharmacognosy">Pharmacognosy</button>
+                            <button class="filter-btn" data-filter="pharmacology">Pharmacology</button>
+                            <button class="filter-btn" data-filter="practice">Pharmacy Practice</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Faculty Grid -->
+            <div class="row" id="facultyGrid">
+                <!-- Faculty Member 1 -->
+                <div class="col-lg-4 col-md-6 mb-4 faculty-item" data-department="pharmaceutics">
+                    <div class="faculty-card fade-in">
+                        <div class="faculty-img-container">
+                            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="faculty-img" alt="Dr. A. Sharma">
+                            <div class="faculty-department">Pharmaceutics</div>
+                        </div>
+                        <div class="faculty-info">
+                            <h3 class="faculty-name">Dr. A. Sharma</h3>
+                            <p class="faculty-designation">Professor & Head of Department</p>
+                            <p class="faculty-qualification">Ph.D. (Pharmaceutics), M.Pharm, B.Pharm</p>
+                            <p class="faculty-specialization">Specialization: Novel Drug Delivery Systems, Nanotechnology</p>
+                            <p class="faculty-email"><i class="fas fa-envelope"></i> asharma@pharmacycollege.edu</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faculty Member 2 -->
+                <div class="col-lg-4 col-md-6 mb-4 faculty-item" data-department="chemistry">
+                    <div class="faculty-card fade-in">
+                        <div class="faculty-img-container">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="faculty-img" alt="Dr. P. Reddy">
+                            <div class="faculty-department">Pharmaceutical Chemistry</div>
+                        </div>
+                        <div class="faculty-info">
+                            <h3 class="faculty-name">Dr. P. Reddy</h3>
+                            <p class="faculty-designation">Professor</p>
+                            <p class="faculty-qualification">Ph.D. (Medicinal Chemistry), M.Pharm, B.Pharm</p>
+                            <p class="faculty-specialization">Specialization: Drug Design, Computational Chemistry</p>
+                            <p class="faculty-email"><i class="fas fa-envelope"></i> preddy@pharmacycollege.edu</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faculty Member 3 -->
+                <div class="col-lg-4 col-md-6 mb-4 faculty-item" data-department="pharmacognosy">
+                    <div class="faculty-card fade-in">
+                        <div class="faculty-img-container">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="faculty-img" alt="Dr. S. Joshi">
+                            <div class="faculty-department">Pharmacognosy</div>
+                        </div>
+                        <div class="faculty-info">
+                            <h3 class="faculty-name">Dr. S. Joshi</h3>
+                            <p class="faculty-designation">Associate Professor</p>
+                            <p class="faculty-qualification">Ph.D. (Pharmacognosy), M.Pharm, B.Pharm</p>
+                            <p class="faculty-specialization">Specialization: Natural Products, Phytochemistry</p>
+                            <p class="faculty-email"><i class="fas fa-envelope"></i> sjoshi@pharmacycollege.edu</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faculty Member 4 -->
+                <div class="col-lg-4 col-md-6 mb-4 faculty-item" data-department="pharmacology">
+                    <div class="faculty-card fade-in">
+                        <div class="faculty-img-container">
+                            <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="faculty-img" alt="Dr. V. Rao">
+                            <div class="faculty-department">Pharmacology</div>
+                        </div>
+                        <div class="faculty-info">
+                            <h3 class="faculty-name">Dr. V. Rao</h3>
+                            <p class="faculty-designation">Professor & Head of Department</p>
+                            <p class="faculty-qualification">Ph.D. (Pharmacology), M.Pharm, B.Pharm</p>
+                            <p class="faculty-specialization">Specialization: Neuropharmacology, Drug Discovery</p>
+                            <p class="faculty-email"><i class="fas fa-envelope"></i> vrao@pharmacycollege.edu</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faculty Member 5 -->
+                <div class="col-lg-4 col-md-6 mb-4 faculty-item" data-department="practice">
+                    <div class="faculty-card fade-in">
+                        <div class="faculty-img-container">
+                            <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="faculty-img" alt="Dr. R. Kapoor">
+                            <div class="faculty-department">Pharmacy Practice</div>
+                        </div>
+                        <div class="faculty-info">
+                            <h3 class="faculty-name">Dr. R. Kapoor</h3>
+                            <p class="faculty-designation">Professor</p>
+                            <p class="faculty-qualification">Pharm.D, Ph.D. (Clinical Pharmacy)</p>
+                            <p class="faculty-specialization">Specialization: Clinical Pharmacy, Patient Care</p>
+                            <p class="faculty-email"><i class="fas fa-envelope"></i> rkapoor@pharmacycollege.edu</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Faculty Member 6 -->
+                <div class="col-lg-4 col-md-6 mb-4 faculty-item" data-department="pharmaceutics">
+                    <div class="faculty-card fade-in">
+                        <div class="faculty-img-container">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="faculty-img" alt="Dr. M. Gupta">
+                            <div class="faculty-department">Pharmaceutics</div>
+                        </div>
+                        <div class="faculty-info">
+                            <h3 class="faculty-name">Dr. M. Gupta</h3>
+                            <p class="faculty-designation">Associate Professor</p>
+                            <p class="faculty-qualification">Ph.D. (Pharmaceutics), M.Pharm, B.Pharm</p>
+                            <p class="faculty-specialization">Specialization: Formulation Development, Biopharmaceutics</p>
+                            <p class="faculty-email"><i class="fas fa-envelope"></i> mgupta@pharmacycollege.edu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Highlights -->
+    <section class="section-padding bg-light">
+        <div class="container max-w-6xl">
+            <h2 class="section-title">Faculty Excellence</h2>
+            <p class="text-center text-muted mb-5">Our faculty members are recognized for their contributions to pharmaceutical education and research</p>
+            
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="highlight-card fade-in">
+                        <div class="highlight-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h4>Expert Educators</h4>
+                        <p>Our faculty includes 25+ professors with advanced degrees and extensive teaching experience in pharmaceutical sciences.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="highlight-card fade-in" style="animation-delay: 0.2s">
+                        <div class="highlight-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h4>Research Leaders</h4>
+                        <p>Faculty members have secured over ₹10 crores in research grants and published 200+ papers in reputed journals.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="highlight-card fade-in" style="animation-delay: 0.4s">
+                        <div class="highlight-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h4>Award Winners</h4>
+                        <p>Our faculty has received 15+ national awards for teaching excellence and research contributions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding">
+        <div class="container max-w-6xl">
+            <div class="cta-section p-5 text-center fade-in">
+                <h2 class="mb-4">Interested in Joining Our Faculty?</h2>
+                <p class="mb-4 lead">We're always looking for talented educators and researchers to join our academic community.</p>
+                
+                <div class="mt-4">
+                    <a href="#" class="btn btn-cta btn-primary-custom"><i class="fas fa-briefcase me-2"></i> View Open Positions</a>
+                    <a href="contact.html" class="btn btn-cta btn-outline-light-custom"><i class="fas fa-envelope me-2"></i> Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container max-w-6xl">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="footer-title">Pharmacy College</h5>
+                    <p>Shaping the future of pharmacy education through excellence in teaching, research, and innovation.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About Us</a>
+                        <a href="courses.html">Courses</a>
+                        <a href="research.html">Research</a>
+                        <a href="faculty.html">Faculty</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Departments</h5>
+                    <div class="footer-links">
+                        <a href="departments.html">Pharmaceutics</a>
+                        <a href="departments.html">Pharmaceutical Chemistry</a>
+                        <a href="departments.html">Pharmacognosy</a>
+                        <a href="departments.html">Pharmacology</a>
+                        <a href="departments.html">Pharmacy Practice</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Contact Info</h5>
+                    <div class="footer-links">
+                        <p><i class="fas fa-map-marker-alt me-2"></i> Pharmacy College Road, HYD, Telangana 500001</p>
+                        <p><i class="fas fa-phone me-2"></i> +91 40 1234 5678</p>
+                        <p><i class="fas fa-envelope me-2"></i> info@pharmacycollege.edu</p>
+                        <p><i class="fas fa-clock me-2"></i> Mon-Fri: 9:00 AM - 5:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Pharmacy College. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size between 5px and 15px
+                const size = Math.random() * 10 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random opacity
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                
+                // Random animation duration
+                const duration = Math.random() * 30 + 20;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Random delay
+                const delay = Math.random() * 10;
+                particle.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // Faculty Filtering and Search
+        function initFacultyFilter() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const facultyItems = document.querySelectorAll('.faculty-item');
+            const searchInput = document.getElementById('facultySearch');
+            
+            // Filter by department
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    const filterValue = button.getAttribute('data-filter');
+                    
+                    facultyItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-department') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Search functionality
+            searchInput.addEventListener('input', () => {
+                const searchTerm = searchInput.value.toLowerCase();
+                
+                facultyItems.forEach(item => {
+                    const name = item.querySelector('.faculty-name').textContent.toLowerCase();
+                    const specialization = item.querySelector('.faculty-specialization').textContent.toLowerCase();
+                    const department = item.querySelector('.faculty-department').textContent.toLowerCase();
+                    
+                    if (name.includes(searchTerm) || specialization.includes(searchTerm) || department.includes(searchTerm)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        }
+        
+        // Scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            initFacultyFilter();
+            
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = function() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            };
+            
+            // Initial check
+            fadeInOnScroll();
+            
+            // Check on scroll
+            window.addEventListener('scroll', fadeInOnScroll);
+            
+            // Navbar background on scroll
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    document.querySelector('.navbar').classList.add('scrolled');
+                } else {
+                    document.querySelector('.navbar').classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
